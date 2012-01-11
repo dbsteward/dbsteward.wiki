@@ -18,6 +18,7 @@ With the pear package installed, now the dbsteward command line interface is ava
 
 ## 1. Compiling someapp_v1.xml
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml
+
 This definition of a database contains 3 tables in the public schema, a session garbage collector function, and a search_results schema for the creation of temporary results tables.
 
 To build this table, point dbsteward at the xml definition:
