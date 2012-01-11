@@ -1,4 +1,4 @@
-# What does DBSteward do?
+# What is DBSteward?
 DBSteward is a database definition differencing tool. Database structure and data is defined in a DTD-enforced, human readable XML format.
 
 DBSteward XML definition files can be included and composited by other DBSteward XML definition files to provide a means to overlay installation specific database structure and static data definitions.
@@ -14,6 +14,10 @@ DBSteward is also capable of reading standard Postgresql pg_dump files or slurpi
 
 # What SQL RDMS output formats does DBSteward currently support?
 DBSteward currently supports output files in Postgresql 8 / 9, and Microsoft SQL Server 2005 / 2008 compliant SQL DDL. DBSteward was written with an extensible mindset, to allow for additional SQL flavors to be supported rapidly.
+
+
+# How does DBSteward know what has changed?
+DBSteward's approach and expectation is that developers only need to maintain the full definition of a database. When run, DBSteward will determine what has changed between the definition XML of two different versions of the database, generating appropriate DDL as output.
 
 
 # Why use DBSteward to maintain database structure?
