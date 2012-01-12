@@ -29,7 +29,7 @@ Intended end users are application developers and database administrators who ma
 
 
 # How do I get started?
-To start tinkering with the possibilities, download and install the PEAR package by following the [[Crash Course]] guide for more information and exmaples.
+To start tinkering with the possibilities, download and install the PEAR package by following the [[Crash Course]] guide for more information and real world examples.
 
 You can also of get a checkout at git://github.com/nkiraly/DBSteward.git
 It is runnable in source checkout form, via php bin/dbsteward.php
