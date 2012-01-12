@@ -19,6 +19,8 @@ With the pear package installed, now the dbsteward command line interface is ava
 # Examples
 
 ## 1. Compiling someapp_v1.xml
+Some application, version 1, has a database backend, defined in someapp_v1.xml
+
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml
 
 This definition of a database contains 3 tables in the public schema, a session garbage collector function, and a search_results schema for the creation of temporary results tables.
@@ -35,13 +37,26 @@ Now you will see the artifacts from creating this database, and the SQL build fi
     -rw-r--r--  1 nkiraly  nkiraly  4262 Jan 11 18:05 someapp_v1_composite.xml
     -rw-r--r--  1 nkiraly  nkiraly  1067 Jan 11 18:05 someapp_v1_slony.slonik
 
+1. **someapp_v1.xml** - definition of someapp database structure
+2. **someapp_v1_composite.xml** - the composite of someapp_v1.xml as DBSteward parsed and understood it, for debugging or recycling
+3. **someapp_v1_slony.slonik** - slonik script for use with Slony-I replication of someapp tables
+4. **someapp_v1_build.sql** - SQL DDL to create the someapp database
+  * create schemas, grants to them
+  * create database functions, grants to them
+  * create tables, grants to them
+  * add table primary and foreign keys
+  * insert statically defined table row data
+  * match serial primary key to statically defined table row data
 
-## 2. Comparing someapp_v1.xml to someapp_v2.xml\
+
+## 2. Comparing someapp_v1.xml to someapp_v2.xml
+New features and database constraints have been added to someapp, in someapp version 2. Version 2 of someapp is defined as someapp_v2.xml.
+
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml
 
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v2.xml
 
-Here we introduce someapp_v2.xml, it contains a new foreign key to a new table, user_access_level. In this example we see that a new column, email, has been added to the user table. A new table has also been added, and a new column user_access_level_id, keying to it. The new column has the same type as it's foreign key column. This is consistency enforcement by DBSteward. You cannot specify a column type when specifying a foreign keyed column.
+someapp_v2.xml contains a new foreign key to a new table, user_access_level. In this example we see that a new column, email, has been added to the user table. A new table has also been added, and a new column user_access_level_id, keying to it. The new column has the same type as it's foreign key column. This is consistency enforcement by DBSteward. You cannot specify a column type when specifying a foreign keyed column.
 
 Examining the output files, we have several useful artifacts, and runnable SQL DDL files:
 
@@ -57,8 +72,8 @@ Examining the output files, we have several useful artifacts, and runnable SQL D
     -rw-r--r--  1 nkiraly  nkiraly   233 Jan 11 18:51 upgrade_slony_stage1.slonik
     -rw-r--r--  1 nkiraly  nkiraly  1387 Jan 11 18:51 upgrade_slony_stage2.slonik
 
-1. **someapp_v1.xml** - old version of our database
-2. **someapp_v2.xml** - new version of our database
+1. **someapp_v1.xml** - old definition of someapp database structure
+2. **someapp_v2.xml** - new definition of someapp database structure
 3. **someapp_v1_composite.xml** - the composite of someapp_v1.xml as DBSteward parsed and understood it, for debugging or recycling
 4. **someapp_v2_composite.xml** - the composite of someapp_v2.xml as DBSteward parsed and understood it, for debugging or recycling
 5. **upgrade_slony_stage1.slonik** - slonik script for use with Slony-I replication, first step: forget about old table that are about to be removed
