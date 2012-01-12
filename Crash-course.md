@@ -27,7 +27,7 @@ This definition of a database contains 3 tables in the public schema, a session 
 
 To build this table, point dbsteward at the xml definition:
 
-    dbsteward --xml=someapp_v1.xml 
+    dbsteward --xml=someapp_v1.xml
 
 Now you will see the artifacts from creating this database, and the SQL build file, someapp_v1_build.sql:
 
@@ -50,13 +50,17 @@ Now you will see the artifacts from creating this database, and the SQL build fi
 
 
 ## 2. Comparing someapp_v1.xml to someapp_v2.xml
-New features and database constraints have been added to someapp, in someapp version 2. Version 2 of someapp is defined as someapp_v2.xml.
+New features and database constraints have been added to someapp, in someapp version 2, defined as someapp_v2.xml.
 
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml
 
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v2.xml
 
 someapp_v2.xml contains a new foreign key to a new table, user_access_level. In this example we see that a new column, email, has been added to the user table. A new table has also been added, and a new column user_access_level_id, keying to it. The new column has the same type as it's foreign key column. This is consistency enforcement by DBSteward. You cannot specify a column type when specifying a foreign keyed column.
+
+To difference v1 and v2, feed the files to dbsteward CLI:
+
+    dbsteward --xml=someapp_v1.xml --newxml=someapp_v2.xml
 
 Examining the output files, we have several useful artifacts, and runnable SQL DDL files:
 
