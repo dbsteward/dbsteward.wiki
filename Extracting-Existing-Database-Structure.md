@@ -19,4 +19,4 @@ Well, there is a thing for that!
 `mv some_app_structure_composite.xml some_app_full.xml`
 
 6. Compare the full definition to the running database:
-`php dbsteward.php --dbschemadump --dbhost=db.dev --dbname=some_app --dbuser=nkiraly --dbpassword=lol --dbport=5432 --dbdatadiff=some_app_structure.xml --outputfile=cores_scan_full.xml`
+`php dbsteward.php --dbschemadump --dbhost=db.dev --dbname=some_app --dbuser=nkiraly --dbpassword=lol --dbport=5432 --dbdatadiff=some_app_structure.xml`
