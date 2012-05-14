@@ -35,3 +35,7 @@ To start tinkering with the possibilities, download and install the PEAR package
 
 You can also of get a checkout at git://github.com/nkiraly/DBSteward.git
 It is runnable in source checkout form, via php bin/dbsteward.php
+
+
+# How do I convert an existing database to DBSteward definition?
+An example of this process is documented in the wiki page [[Extracting Existing Database Structure]]
