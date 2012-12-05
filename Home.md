@@ -1,9 +1,9 @@
 # What / who is DBSteward for?
 DBSteward is a database definition differencing tool. Database structure and data is defined in a DTD-enforced, human-readable XML format.
 
-Intended users are application developers and database administrators who maintain database structure changes as part of an application life cycle. Defining your SQL database in a DBSteward XML definition can greatly lower your release engineering costs by removing the need to write and test SQL DDL changes.
+Intended users are application developers and database administrators who maintain database structure changes as part of an application life cycle. Defining your SQL database in a DBSteward XML definition can greatly lower your release engineering costs by removing the need to write and test SQL changes.
 
-Many developers maintain complete and upgrade script versions of their application databases. Upgrade headaches or data loss are reduced by only requiring a developer to maintain a complete definition file. Creating an upgrade from version A to B becomes a compile task, where you ask DBSteward to generate SQL DDL changes by feeding it A and B versions of your database in XML.
+Many developers maintain complete and upgrade script versions of their application databases. Upgrade headaches or data loss are reduced by only requiring a developer to maintain a complete definition file. Creating an upgrade from version A to B becomes a compile task, where you ask DBSteward to generate SQL  changes by feeding it A and B versions of your database in XML.
 
 ## **Are you technical and tired of reading this FAQ already?** Try reading the [[Crash Course]] guide before continuing.
 
@@ -33,13 +33,13 @@ When generating definition difference between two definitions ( _dbsteward --old
 
 
 # How does DBSteward determine what has changed?
-DBSteward's approach and expectation is that developers only need to maintain the full definition of a database. When run, DBSteward will determine what has changed between the definition XML of two different versions of the database, generating appropriate DDL as output.
+DBSteward's approach and expectation is that developers only need to maintain the full definition of a database. When run, DBSteward will determine what has changed between the definition XML of two different versions of the database, generating appropriate SQL commands as output.
 
 DBSteward XML definition files can be included and overlay-composited with other DBSteward XML definition files, providing a way to overlay installation specific database structure and static data definitions.
 
 DBSteward has 2 main output products of XML definition parsing and comparison:
-- Complete DDL - output a 'full' database definition SQL DDL file that can be used to create a complete database based on the XML definition.
-- Upgrade DDL - output a SQL DDL upgrade file which can be used to upgrade an existing database created with the first XML definition file passed to the second.
+1) Full - output a 'full' database definition SQL file that can be used to create a complete database based on the XML definition.
+2) Upgrade - output staged SQL upgrade files which can be used to upgrade an existing database created with the first XML definition file, to be as the second XML file is defined.
 
 DBSteward creates upgrade scripts as the result of comparing two XML definition sets. As a result, upgrade file creation does not require target database connectivity.
 
@@ -47,7 +47,7 @@ DBSteward is also capable of reading standard Postgresql pg_dump files or slurpi
 
 
 # Why use DBSteward to maintain database structure?
-Maintaining database structure with DBSteward allows developers to make large or small changes and immediately be able to test a fresh database deployment against revised code. The updated definition is then also immediately useful to upgrade an older version to the current one. Being able to generate DDL changes can greatly simplify and speed up database upgrade testing and deployment. At any point during a development cycle, a DBA can generate database definition changes instead of having to maintain complex upgrade scripts or hunt for developers who made a database change.
+Maintaining database structure with DBSteward allows developers to make large or small changes and immediately be able to test a fresh database deployment against revised code. The updated definition is then also immediately useful to upgrade an older version to the current one. Being able to generate DDL / DCL / DML changes can greatly simplify and speed up database upgrade testing and deployment. At any point during a development cycle, a DBA can generate database definition changes instead of having to maintain complex upgrade scripts or hunt for developers who made a database change.
 
 
 # What SQL RDMS output formats does DBSteward currently support?
