@@ -19,7 +19,7 @@ When generating definition difference between two definitions ( _dbsteward --old
 * Stage 1
   - upgrade_stage1_schema1.sql
   - DDL ( **_CREATE_**, **_ALTER TABLE_** ) changes and additions to database structure, in foreign-key dependency order
-  - DCL ( **_grant_** ) apply all defined permissions
+  - DCL ( **_GRANT_** ) apply all defined permissions
 * Stage 2
   - upgrade_stage2_data1.sql
   - DML ( **_INSERT_**, **_UPDATE_** ) changes and additions to staticly defined table data
