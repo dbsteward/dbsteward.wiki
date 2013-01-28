@@ -1,4 +1,4 @@
-The definitive guide to the xml format is always the dbsteward.dtd, which is installed wit the application.
+The definitive guide to the xml format is always the dbsteward.dtd, which is installed with the application.
 
 However, some examples are always nice.
 
