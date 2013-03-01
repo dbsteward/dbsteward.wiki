@@ -25,4 +25,4 @@ However, some examples are always nice.
 This is pretty self-explanatory, and basic in nature.  A few things to note:
 * Definition of all roles is required, even if they're not used
 * All database objects must be in a schema.  For MySQL, which doesn't support schemas, just put everything in "public" and dbsteward will do the right thing.
-* To allow a single definition to work on multiple RDMS, some elements can take an sqlFormat attribute (such as tableOption), which instructs dbsteward when they are used and when they aren't
+* To allow a single definition to work on multiple RDBMS, some elements can take an sqlFormat attribute (such as tableOption), which instructs dbsteward when they are used and when they aren't
