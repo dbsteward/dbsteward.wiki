@@ -1,0 +1,25 @@
+What if you have a project and you want to manage database changes with DBSteward, but don't want to redefine your tables?
+Well, there is a thing for that!
+
+To extract the structure of the database:
+ dbsteward --dbschemadump --dbhost=db.dev --dbname=some_app --dbuser=nkiraly --dbpassword=lol --outputfile=some_app_structure.xml
+
+To extract from a MySQL database is similar:
+
+ dbsteward --dbschemadump --dbhost=db.dev --dbname=some_app --dbuser=nkiraly --dbpassword=lol --outputfile=some_app_structure.xml --sqlformat=mysql5
+
+To pull the data as XML from postgresql database, and then feed it back into DBSteward for compositing:
+# Extract the PostgreSQL XML:
+ psql -h db.dev -U deployment some_app -c "SELECT database_to_xml(true, false, 'http://dbsteward.org/pgsql8_database_to_xml');" > some_app_pg_data.xml
+
+# Clean the psql column headers out of the head and tail of the file:
+  vi some_app_pg_data.xml
+
+# Composite the pg data XML onto your structure:
+ dbsteward --xml=some_app_structure.xml --pgdataxml=some_app_pg_data.xml
+
+# Rename the composite to full.xml:
+ mv some_app_structure_composite.xml some_app_full.xml
+
+# Compare the full definition to the running database:
+ dbsteward --dbhost=db.dev --dbname=some_app --dbuser=nkiraly --dbpassword=lol --dbport=5432 --dbdatadiff=some_app_structure.xml
