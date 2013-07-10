@@ -4,8 +4,6 @@ However, some examples are always nice.
 
     <dbsteward>
      <database>
-      <host>dbserver.example.com</host>
-      <name>test_db</name>
       <role>
        <application>db_app</application>
        <owner>root</owner>
@@ -24,5 +22,5 @@ However, some examples are always nice.
 
 This is pretty self-explanatory, and basic in nature.  A few things to note:
 * Definition of all roles is required, even if they're not used
-* All database objects must be in a schema.  For MySQL, which doesn't support schemas, just put everything in "public" and dbsteward will do the right thing.
-* To allow a single definition to work on multiple RDBMS, some elements can take an sqlFormat attribute (such as tableOption), which instructs dbsteward when they are used and when they aren't
+* All database objects must be in a schema.  For MySQL, which has a mixed approach to schemas, put your tables in schema "public" and DBSteward will do the right thing, unless your are defining more than one MySQL database in your XML files, which would be delineated by schema in the XML.
+* To allow a single definition to work on multiple RDBMS, some definition elements can specify a sqlFormat attribute (such as tableOption), which instructs DBSteward when they are used and when they aren't
