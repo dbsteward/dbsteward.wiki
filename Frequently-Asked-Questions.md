@@ -2,6 +2,12 @@ There can be nuances to working with DBSteward for the purpose of generating or 
 
 ***
 
+> Can I define static data in DBSteward XML?
+
+**Yes you can. And this static data will be differenced and changes present in stage 2 and 4 .sql files. You can find examples of defining static data in the table _user_status_list_ of the [someapp_v1.xml sample definition](https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml). Be sure to leave your static data rows each version. They are compared for changes, additions, and deletions each time you build an upgrade.**
+
+***
+
 > Why are views always dropped and re-added?
 
 **SQL server implementations expand SELECT * .. and implicitly use column types when creating view definitions from query expressions. Rebuilding these views ensures the types and column lists in a view will be consistent with the dependent tables providing the data.**
