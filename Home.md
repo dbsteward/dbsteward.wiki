@@ -5,31 +5,31 @@ Intended users are application developers and database administrators who mainta
 
 Many developers maintain complete and upgrade script versions of their application databases. Upgrade headaches or data loss are reduced by only requiring a developer to maintain a complete definition file. Creating an upgrade from version A to B becomes a compile task, where you ask DBSteward to generate SQL  changes by feeding it A and B versions of your database in XML.
 
-## **Are you technical and tired of reading this FAQ already?** Try reading the [[Crash Course]] guide before continuing.
+## **Are you technical and tired of reading this FAQ already?** Try reading the Crash Course guide before continuing: https://github.com/nkiraly/DBSteward/wiki/Crash-course
 
 
 ***
 
 
 # What are these output files?
-## someapp.xml -> someapp_full.sql
-When building a full definition ( _dbsteward --xml=someapp.xml_ ), DBSteward will output a someapp_full.sql file. This SQL file contains all of the DDL DML DCL to create a instance of your database definition, **with all operations in foreign-key dependency order**.
-## someapp_v1.xml + someapp_v2.xml -> update_stageN_*.sql
+## someapp_v1.xml -> someapp_v1_full_build.sql
+When building a full definition ( _dbsteward --xml=someapp.xml_ ), DBSteward will output a someapp_v1_full_build.sql file. This SQL file contains all of the DDL DML DCL to create a instance of your database definition, **with all operations in foreign-key dependency order**.
+## someapp_v1.xml + someapp_v2.xml -> somapp_v2_upgrade_stageN_*.sql
 When generating definition difference between two definitions ( _dbsteward --oldxml=someapp_v1.xml --newxml=someapp_v2.xml_ ), DBSteward will output several upgrade files, segmenting the upgrade process, **with all operations in foreign-key dependency order**.
 * Stage 1
-  - upgrade_stage1_schema1.sql
+  - someapp_v2_upgrade_stage1_schema1.sql
   - DDL ( **_CREATE_**, **_ALTER TABLE_** ) changes and additions to database structure, in foreign-key dependency order
   - DCL ( **_GRANT_** ) apply all defined permissions
 * Stage 2
-  - upgrade_stage2_data1.sql
-  - DML ( **_INSERT_**, **_UPDATE_** ) changes and additions to staticly defined table data
+  - someapp_v2_upgrade_stage2_data1.sql
+  - DML ( **_DELETE_**, **_UPDATE_** ) removal and modification of statically defined table data
   - DDL cleanup of constraints not enforceable at initial **_ALTER_** time
 * Stage 3
-  * upgrade_stage3_schema1.sql
+  * someapp_v2_upgrade_stage3_schema1.sql
   * DDL final changes and removal of any database structure no longer defined
 * Stage 4
-  * upgrade_stage4_data1.sql
-  * DML ( **_UPDATE_**, **_DELETE_** ) of data changed and removed
+  * someapp_v2_upgrade_stage4_data1.sql
+  * DML ( **_INSERT_**, **_UPDATE_** ) insert and update of statically defined table data
 
 
 # How does DBSteward determine what has changed?
@@ -55,11 +55,11 @@ DBSteward currently supports output files in Postgresql 8 / 9, MySQL 5.5, and Mi
 
 
 # How do I get started?
-To start tinkering with the possibilities, download and install the PEAR package by following the [[Crash Course]] guide for more information and real world examples.
+To start tinkering with the possibilities, download and install the PEAR package by following the [[Crash Course]] guide for more information and real world examples. You will also need to have the `xmllint` executable installed in your PATH, available from [libxml2](http://xmlsoft.org).
 
 You can also of get a checkout at git://github.com/nkiraly/DBSteward.git
 It is runnable in source-checkout form, via php bin/dbsteward.php
 
 
 # How do I convert an existing database to DBSteward definition?
-An example of this process is documented in the wiki page [[Extracting Existing Database Structure]]
+An example of this process is documented in the wiki page https://github.com/nkiraly/DBSteward/wiki/Extracting-Existing-Database-Structure
