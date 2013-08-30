@@ -1,5 +1,7 @@
 What if you have a project and you want to manage database changes with DBSteward, but don't want to redefine your tables?
+
 *DBSteward can extract the structure for you!*
+
 
 # Schema Extraction
 ## To extract the structure of the database:
