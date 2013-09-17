@@ -26,6 +26,20 @@ To pull the data as XML from postgresql database, and then feed it back into DBS
 ## Clean the psql column headers out of the head and tail of the file:
 >  vi some_app_pg_data.xml
 
+## Your psql database_to_xml() should now look like this:
+    <databasename xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://dbsteward.org/pgsql8_database_to_xml" xsi:schemaLocation="http://dbsteward.org/pgsql8_database_to_xml #">
+      <schemaname>
+        <tablename>
+          <row>
+            <columnname>
+            <columnname>
+          </row>
+          ...
+        </tablename>
+      </schemaname>
+    </databasename>
+
+
 ## Composite the pg data XML onto your structure:
 >  dbsteward --xml=some_app_structure.xml --pgdataxml=some_app_pg_data.xml
 
