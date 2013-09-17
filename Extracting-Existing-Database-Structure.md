@@ -27,7 +27,7 @@ To pull the data as XML from postgresql database, and then feed it back into DBS
 >  vi some_app_pg_data.xml
 
 ## Composite the pg data XML onto your structure:
->  dbsteward --xml=some_app_structure.xml --pgdataxml=some_app_pg_data.xml
+>  dbsteward --xml=some_app_structure.xml --pgdatafiles=some_app_pg_data.xml
 
 ## Rename the composite to full.xml:
 >  mv some_app_structure_composite.xml some_app_full.xml
