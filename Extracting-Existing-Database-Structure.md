@@ -21,7 +21,7 @@ What if you have a project and you want to manage database changes with DBStewar
 
 To pull the data as XML from postgresql database, and then feed it back into DBSteward for compositing:
 ## Extract the PostgreSQL XML:
->  psql -h db.dev -U deployment some_app -c "SELECT database_to_xml(true, false, 'http://dbsteward.org/pgsql8_database_to_xml');" > some_app_pg_data.xml
+>  psql -A -t -h db.dev -U deployment some_app -c "SELECT database_to_xml(true, false, 'http://dbsteward.org/pgsql8_database_to_xml');" > some_app_pg_data.xml
 
 ## Clean the psql column headers out of the head and tail of the file:
 >  vi some_app_pg_data.xml
