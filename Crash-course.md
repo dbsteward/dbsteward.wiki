@@ -9,6 +9,36 @@ Discover the channel and install DBSteward with the following commands:
     pear channel-discover pear.dbsteward.org
     pear install dbsteward/DBSteward
 
+##Upgrading
+If your workstation already has PEAR and a version of DBSteward installed, these pear commands will ensure that the DBSteward PEAR channel is up to date and you are running the latest version.
+
+```bash
+sudo pear clear-cache
+sudo pear channel-update pear.dbsteward.org
+sudo pear remote-list -c dbsteward
+sudo pear upgrade dbsteward/DBSteward
+```
+
+Example in action on a workstation:
+```
+[nicholas.kiraly@bludgeon ~]$ sudo pear clear-cache
+reading directory /tmp/pear/cache
+4 cache entries cleared
+ 
+[nicholas.kiraly@bludgeon ~]$ sudo pear channel-update pear.dbsteward.org
+Updating channel "pear.dbsteward.org"
+Channel "pear.dbsteward.org" is up to date
+ 
+[nicholas.kiraly@bludgeon ~]$ sudo pear remote-list -c pear.dbsteward.org
+Channel pear.dbsteward.org Available packages:
+==============================================
+Package   Version
+DBSteward 1.3.7
+ 
+[nicholas.kiraly@bludgeon ~]$ sudo pear upgrade dbsteward/DBSteward
+Nothing to upgrade
+```
+
 
 ##Execution
 With the pear package installed, now the dbsteward command line interface is available:
