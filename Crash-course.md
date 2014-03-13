@@ -1,15 +1,36 @@
 #DBSteward Crash Course
 
-##Installing
-The easiest way to install DBSteward and get rolling is via [PHP PEAR](http://pear.php.net).
+
+##Installing via Composer
+Installing DBSteward as a composer global binary allows you to use the bin/dbsteward file anywhere, and track master branch if that better suits you.
+```bash
+composer global require nkiraly/dbsteward:dev-master
+```
+
+You may need to add the composer bin path to your PATH environment variable to streamline dbsteward usage:
+```bash
+export PATH=$PATH:~/.composer/vendor/bin
+```
+
+With the composer global package installed, now you can refer to the dbsteward binary with just **dbsteward**. See [Using DBSteward](https://github.com/nkiraly/DBSteward/wiki/Crash-course#using-dbsteward).
+
+
+
+##Installing via PEAR
+To install DBSteward and get rolling via [PHP PEAR](http://pear.php.net),
+
 The PEAR channel URL is http://pear.dbsteward.org/
 
 Discover the channel and install DBSteward with the following commands:
 
-    pear channel-discover pear.dbsteward.org
-    pear install dbsteward/DBSteward
+```bash
+pear channel-discover pear.dbsteward.org
+pear install dbsteward/DBSteward
+```
 
-##Upgrading
+With the PEAR package installed, now you can refer to the dbsteward binary with just **dbsteward**. See [Using DBSteward](https://github.com/nkiraly/DBSteward/wiki/Crash-course#using-dbsteward).
+
+##Upgrading via PEAR
 If your workstation already has PEAR and a version of DBSteward installed, these pear commands will ensure that the DBSteward PEAR channel is up to date and you are running the latest version.
 
 ```bash
@@ -20,7 +41,7 @@ sudo pear upgrade dbsteward/DBSteward
 ```
 
 Example in action on a workstation:
-```
+```bash
 [nicholas.kiraly@bludgeon ~]$ sudo pear clear-cache
 reading directory /tmp/pear/cache
 4 cache entries cleared
@@ -40,15 +61,15 @@ Nothing to upgrade
 ```
 
 
-##Execution
+##Using DBSteward
 With the pear package installed, now the dbsteward command line interface is available:
 
     dbsteward --xml=db/someapp_v1.xml
 
 
-# Examples
+## Examples
 
-## 1. Compiling someapp_v1.xml
+### 1. Compiling someapp_v1.xml
 Some application, version 1, has a database backend, defined in someapp_v1.xml
 
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml
@@ -79,7 +100,7 @@ Now you will see the artifacts from creating this database, and the SQL build fi
   * match serial primary key to statically defined table row data
 
 
-## 2. Comparing someapp_v1.xml to someapp_v2.xml
+### 2. Comparing someapp_v1.xml to someapp_v2.xml
 New features and database constraints have been added to someapp, in someapp version 2, defined as someapp_v2.xml.
 
 https://github.com/nkiraly/DBSteward/blob/master/xml/someapp_v1.xml
