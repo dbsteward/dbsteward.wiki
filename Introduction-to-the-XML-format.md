@@ -2,23 +2,25 @@ The definitive guide to the xml format is always the dbsteward.dtd, which is ins
 
 However, some examples are always nice.
 
-    <dbsteward>
-     <database>
-      <role>
-       <application>db_app</application>
-       <owner>root</owner>
-       <replication>replication</replication>
-       <readonly>readonly</readonly>
-      </role>
-      <schema name="public" owner="ROLE_OWNER">
-       <table name="test_table" primaryKey="id" owner="ROLE_OWNER">
-        <tableOption sqlFormat="mysql5" name="engine" value="InnoDB"/>
-        <column name="id" type="int auto_increment" null="false"/>
-        <column name="description" type="varchar(255)" null="false"/>
-       </table>
-      </schema>
-     </database>
-    </dbsteward>
+```xml
+<dbsteward>
+  <database>
+    <role>
+      <application>db_app</application>
+      <owner>root</owner>
+      <replication>replication</replication>
+      <readonly>readonly</readonly>
+    </role>
+  </database>
+  <schema name="public" owner="ROLE_OWNER">
+    <table name="test_table" primaryKey="id" owner="ROLE_OWNER">
+      <tableOption sqlFormat="mysql5" name="engine" value="InnoDB"/>
+      <column name="id" type="int auto_increment" null="false"/>
+      <column name="description" type="varchar(255)" null="false"/>
+    </table>
+  </schema>
+</dbsteward>
+```
 
 This is pretty self-explanatory, and basic in nature.  A few things to note:
 * Definition of all roles is required, even if they're not used
