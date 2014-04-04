@@ -2,7 +2,7 @@
 
 
 ##Installing via Composer
-Installing DBSteward as a composer global binary allows you to use the bin/dbsteward file anywhere, and track master branch if that better suits you.
+Installing DBSteward as a [Composer] (https://getcomposer.org/) global [vendor binary] (https://getcomposer.org/doc/articles/vendor-binaries.md) allows you to use the bin/dbsteward file anywhere, and track master branch if that better suits you.
 ```bash
 composer global require nkiraly/dbsteward:dev-master
 ```
