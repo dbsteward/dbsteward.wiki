@@ -7,6 +7,11 @@ Installing DBSteward as a [Composer] (https://getcomposer.org/) global [vendor b
 composer global require nkiraly/dbsteward:dev-master
 ```
 
+Or, install a particular version:
+```bash
+composer global require nkiraly/dbsteward:1.3.8
+```
+
 You may need to add the composer bin path to your PATH environment variable to streamline dbsteward usage:
 ```bash
 export PATH=$PATH:~/.composer/vendor/bin
@@ -27,10 +32,8 @@ composer global update
 
 To see what version / tag of DBSteward you have installed globally, use show:
 ```bash
-composer global show
+composer global show -i
 ```
-
-
 
 ##Installing via PEAR
 To install DBSteward and get rolling via [PHP PEAR](http://pear.php.net),
