@@ -17,7 +17,7 @@ You may need to add the composer bin path to your PATH environment variable to s
 export PATH=$PATH:~/.composer/vendor/bin
 ```
 
-With the composer global package installed, now you can refer to the dbsteward binary with just **dbsteward**. See [Using DBSteward](https://github.com/nkiraly/DBSteward/wiki/Crash-course#using-dbsteward).
+With the composer global vendor binary installed, now you can run by just referring to the vendor binary as **dbsteward**. See [Using DBSteward](https://github.com/nkiraly/DBSteward/wiki/Crash-course#using-dbsteward).
 
 ##Updating via Composer
 Updating your composer global package is as easy as re-requireing the global nkiraly/dbsteward package and master branch:
