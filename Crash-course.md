@@ -20,9 +20,9 @@ export PATH=$PATH:~/.composer/vendor/bin
 With the composer global vendor binary installed, now you can run by just referring to the vendor binary as **dbsteward**. See [Using DBSteward](https://github.com/nkiraly/DBSteward/wiki/Crash-course#using-dbsteward).
 
 ##Updating via Composer
-Updating your composer global package is as easy as re-requireing the global nkiraly/dbsteward package and master branch:
+Updating your composer global package is as easy as re-requiring the global nkiraly/dbsteward package and specifying the version you want to switch to using:
 ```bash
-composer global require nkiraly/dbsteward:dev-master
+composer global require nkiraly/dbsteward:1.3.8
 ```
 
 Or, if you have several global composer dependencies, do a global update:
