@@ -1,15 +1,29 @@
+# DBSteward
+
+SQL database definition differencing tool. Structure and data is defined in a DTD-enforced, human-readable XML format. Outputs transactional SQL statement files to apply your changes.
+
+[![Latest Stable Version](https://poser.pugx.org/nkiraly/DBSteward/v/stable.png)](https://packagist.org/packages/nkiraly/DBSteward)
+[![nkiraly/DBSteward/master Build Status](https://travis-ci.org/nkiraly/DBSteward.png?branch=master)](https://travis-ci.org/nkiraly/DBSteward)
+[![Dependency Status](https://www.versioneye.com/php/nkiraly:DBSteward/dev-master/badge.png)](https://www.versioneye.com/php/nkiraly:DBSteward/dev-master)
+[![Reference Status](https://www.versioneye.com/php/nkiraly:DBSteward/reference_badge.svg)](https://www.versioneye.com/php/nkiraly:DBSteward/references)
+
+
 # What / who is DBSteward for?
-DBSteward is a database definition differencing tool. Database structure and data is defined in a DTD-enforced, human-readable XML format.
 
 Intended users are application developers and database administrators who maintain database structure changes as part of an application life cycle. Defining your SQL database in a DBSteward XML definition can greatly lower your release engineering costs by removing the need to write and test SQL changes.
 
 Many developers maintain complete and upgrade script versions of their application databases. Upgrade headaches or data loss are reduced by only requiring a developer to maintain a complete definition file. Creating an upgrade from version A to B becomes a compile task, where you ask DBSteward to generate SQL  changes by feeding it A and B versions of your database in XML.
 
-## **Are you technical and tired of reading this FAQ already?** Try reading the Crash Course guide before continuing: https://github.com/nkiraly/DBSteward/wiki/Crash-course
+# Are you technical and tired of reading this FAQ already?
+
+Using DBSteward to generate or difference a database definition: https://github.com/nkiraly/DBSteward/blob/master/doc/USING.md
+
+Installing DBSteward with Composer / PEAR: https://github.com/nkiraly/DBSteward/blob/master/doc/INSTALLING.md
 
 
 ***
 
+# Frequently Asked Questions
 
 # What are these output files?
 ## someapp_v1.xml -> someapp_v1_full_build.sql
@@ -55,10 +69,12 @@ DBSteward currently supports output files in Postgresql 8 / 9, MySQL 5.5, and Mi
 
 
 # How do I get started?
-To start tinkering with the possibilities, download and install the PEAR package by following the [[Crash Course]] guide for more information and real world examples. You will also need to have the `xmllint` executable installed in your PATH, available from [libxml2](http://xmlsoft.org).
+To start tinkering with the possibilities, install DBSteward with Composer with https://github.com/nkiraly/DBSteward/blob/master/doc/INSTALLING.md
+
+You will also need to have the `xmllint` executable installed in your PATH, available from [libxml2](http://xmlsoft.org).
 
 You can also of get a checkout at git://github.com/nkiraly/DBSteward.git
-It is runnable in source-checkout form, via php bin/dbsteward.php
+It is runnable in source-checkout form, as php bin/dbsteward.php
 
 
 # How do I convert an existing database to DBSteward definition?
