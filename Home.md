@@ -78,4 +78,5 @@ It is runnable in source-checkout form, as php bin/dbsteward.php
 
 
 # How do I convert an existing database to DBSteward definition?
-An example of this process is documented in the wiki page https://github.com/nkiraly/DBSteward/wiki/Extracting-Existing-Database-Structure
+# I have an existing project how do I migrate to using DBSteward?
+Examples of structure and data extraction can be found on the Using DBSteward article https://github.com/nkiraly/DBSteward/blob/master/doc/USING.md
